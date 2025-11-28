@@ -1,0 +1,13 @@
+---
+# defaults
+project_name: coturn
+domain_name: example.com
+listening_port: 3478
+
+# Further ports that are open for communication
+min_port: 49152
+max_port: 65535
+
+external_ip: 127.0.0.1
+#realm: coturn.example.com
+static_auth_secret: <TOKEN>

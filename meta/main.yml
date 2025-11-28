@@ -1,0 +1,7 @@
+galaxy_info:
+  author: alx
+  description: set coturn
+  license: MIT
+  min_ansible_version: 2.9
+dependencies: []
+

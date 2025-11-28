@@ -1,0 +1,12 @@
+---
+services:
+  coturn:
+    image: coturn/coturn:4
+    container_name: coturn
+    volumes:
+      - ./coturn:/var/lib/coturn/:rw
+      - ./coturn.conf:/etc/coturn/turnserver.conf:rw
+    network_mode: host
+    labels:
+      - "traefik.enable=false"
+    restart: always

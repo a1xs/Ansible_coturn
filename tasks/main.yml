@@ -1,0 +1,41 @@
+---
+# Install and configure coturn
+
+- name: Create docker directory if exists
+  ansible.builtin.file:
+    path: "{{ docker_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Create a directory for "{{ project_name }}"
+  ansible.builtin.file:
+    path: "{{ docker_dir }}/{{ project_name }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Copy docker-compose.yml
+  ansible.builtin.copy:
+    src: docker/docker-compose.yml
+    dest: "{{ docker_dir }}/{{ project_name }}/docker-compose.yml"
+    mode: '0644'
+    force: yes
+  notify: restart containers
+
+- name: Deploy "{{ project_name }}" configuration
+  ansible.builtin.template:
+    src: coturn.j2
+    dest: "{{ docker_dir }}/{{ project_name }}/coturn.conf"
+    owner: root
+    group: root
+    mode: '0644'
+    force: yes
+  notify: restart containers
+
+- name: Pull and start containers (Compose v2)
+  community.docker.docker_compose_v2:
+    project_src: "{{ docker_dir }}/{{ project_name }}"
+    state: present
